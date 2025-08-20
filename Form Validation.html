@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Validation</title>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    input { margin: 10px; padding: 5px; }
+    .error { color: red; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h1>Form Validation</h1>
+  <form id="myForm" onsubmit="return validateForm()">
+    <input type="text" id="name" placeholder="Name"><br>
+    <div id="nameError" class="error"></div>
+    <input type="email" id="email" placeholder="Email"><br>
+    <div id="emailError" class="error"></div>
+    <input type="password" id="password" placeholder="Password"><br>
+    <div id="passwordError" class="error"></div>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    function validateForm() {
+      let valid = true;
+
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let password = document.getElementById("password").value;
+
+      document.getElementById("nameError").textContent = "";
+      document.getElementById("emailError").textContent = "";
+      document.getElementById("passwordError").textContent = "";
+
+      if (name.trim() === "") {
+        document.getElementById("nameError").textContent = "Name is required";
+        valid = false;
+      }
+
+      let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+      if (!emailPattern.test(email)) {
+        document.getElementById("emailError").textContent = "Enter a valid email";
+        valid = false;
+      }
+
+      if (password.length < 6) {
+        document.getElementById("passwordError").textContent = "Password must be at least 6 characters";
+        valid = false;
+      }
+
+      return valid;
+    }
+  </script>
+</body>
+</html>
